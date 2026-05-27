@@ -1,0 +1,37 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users can only read/write their own data
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // All sub-collections (glucose, insulin, food, water) inherit this rule
+      match /{collection}/{docId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && isValidHealthEntry(collection, request.resource.data);
+
+        allow update: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.userId == userId;
+
+        allow delete: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+  }
+
+  // Validation helper
+  function isValidHealthEntry(collection, data) {
+    return data.userId is string
+      && data.timestamp is string
+      && (
+        (collection == 'glucose' && data.value is number && data.value >= 20 && data.value <= 600)
+        || (collection == 'insulin' && data.dose is number && data.dose > 0 && data.dose <= 100)
+        || collection == 'food'
+        || collection == 'water'
+      );
+  }
+}

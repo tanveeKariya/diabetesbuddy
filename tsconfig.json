@@ -1,6 +1,62 @@
 {
-  "extends": "expo/tsconfig.base",
   "compilerOptions": {
-    "strict": true
-  }
+    "target": "ESNext",
+    "module": "CommonJS",
+    "lib": [
+      "ESNext"
+    ],
+    "jsx": "react-native",
+    "strict": true,
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "resolveJsonModule": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": [
+        "src/*"
+      ],
+      "@/theme": [
+        "src/theme"
+      ],
+      "@/components": [
+        "src/components"
+      ],
+      "@/screens": [
+        "src/screens"
+      ],
+      "@/store": [
+        "src/store"
+      ],
+      "@/services": [
+        "src/services"
+      ],
+      "@/utils": [
+        "src/utils"
+      ],
+      "@/firebase": [
+        "src/firebase"
+      ],
+      "@/charts": [
+        "src/charts"
+      ],
+      "@/notifications": [
+        "src/notifications"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    ".expo/types/**/*.d.ts",
+    "expo-env.d.ts",
+    ".expo/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ],
+  "extends": "expo/tsconfig.base"
 }
